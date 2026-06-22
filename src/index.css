@@ -1,0 +1,204 @@
+@import url("https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Inter:wght@400;500;600;700;800&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color: #17211d;
+  background: #f7f4ef;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at top left, rgba(241, 216, 204, 0.65), transparent 34rem),
+    radial-gradient(circle at 85% 12%, rgba(183, 200, 179, 0.55), transparent 30rem),
+    #f7f4ef;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+::selection {
+  background: #b7c8b3;
+  color: #17211d;
+}
+
+.aurora {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(115deg, transparent 0%, rgba(255, 255, 255, 0.75) 38%, transparent 68%),
+    radial-gradient(circle at 78% 28%, rgba(200, 152, 126, 0.2), transparent 20rem);
+  animation: drift 16s ease-in-out infinite alternate;
+}
+
+.therapy-orbit {
+  transform-style: preserve-3d;
+  animation: orbit 12s linear infinite;
+}
+
+.therapy-orbit-two {
+  animation-duration: 18s;
+  animation-direction: reverse;
+}
+
+.therapy-orbit::before,
+.therapy-orbit-two::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: -0.45rem;
+  width: 0.9rem;
+  height: 0.9rem;
+  border-radius: 999px;
+  background: #6f8876;
+  box-shadow: 0 0 24px rgba(111, 136, 118, 0.7);
+}
+
+.therapy-orbit-two::before {
+  background: #c8987e;
+  box-shadow: 0 0 24px rgba(200, 152, 126, 0.62);
+}
+
+.floating-card {
+  position: absolute;
+  z-index: 3;
+  display: flex;
+  max-width: 15rem;
+  align-items: center;
+  gap: 0.65rem;
+  border: 1px solid rgba(111, 136, 118, 0.16);
+  border-radius: 1.35rem;
+  background: rgba(255, 255, 255, 0.82);
+  padding: 0.85rem 1rem;
+  color: rgba(37, 48, 43, 0.78);
+  font-size: 0.86rem;
+  font-weight: 700;
+  line-height: 1.35;
+  box-shadow: 0 24px 60px rgba(38, 48, 43, 0.13);
+  backdrop-filter: blur(16px);
+  animation: float 7s ease-in-out infinite;
+}
+
+.floating-card:nth-of-type(2) {
+  animation-delay: -2s;
+}
+
+.field {
+  display: grid;
+  gap: 0.55rem;
+  color: rgba(37, 48, 43, 0.72);
+  font-size: 0.92rem;
+  font-weight: 700;
+}
+
+.field input,
+.field textarea {
+  width: 100%;
+  border: 1px solid rgba(111, 136, 118, 0.18);
+  border-radius: 1.2rem;
+  background: rgba(255, 255, 255, 0.86);
+  padding: 0.95rem 1rem;
+  color: #17211d;
+  outline: none;
+  transition: border-color 180ms ease, box-shadow 180ms ease, background 180ms ease;
+}
+
+.field textarea {
+  resize: vertical;
+}
+
+.field input:focus,
+.field textarea:focus {
+  border-color: rgba(111, 136, 118, 0.72);
+  background: #ffffff;
+  box-shadow: 0 0 0 4px rgba(183, 200, 179, 0.35);
+}
+
+.contact-link {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 1.25rem;
+  background: rgba(255, 255, 255, 0.08);
+  padding: 1rem 1.1rem;
+  color: rgba(247, 244, 239, 0.86);
+  font-weight: 700;
+  transition: transform 180ms ease, background 180ms ease;
+}
+
+.contact-link:hover {
+  transform: translateY(-3px);
+  background: rgba(255, 255, 255, 0.13);
+}
+
+@keyframes orbit {
+  from {
+    transform: rotateX(62deg) rotateZ(0deg);
+  }
+  to {
+    transform: rotateX(62deg) rotateZ(360deg);
+  }
+}
+
+@keyframes drift {
+  from {
+    transform: translate3d(-2%, -1%, 0) scale(1);
+  }
+  to {
+    transform: translate3d(2%, 1%, 0) scale(1.03);
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-12px);
+  }
+}
+
+@media (max-width: 767px) {
+  .floating-card {
+    max-width: 11rem;
+    font-size: 0.74rem;
+  }
+
+  .aurora {
+    opacity: 0.72;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
